@@ -1,44 +1,58 @@
 import {
   BrowserRouter as Router,
-  Switch,
+  Routes,
   Route,
-  NavLink
+  NavLink,
+  Navigate
 } from 'react-router-dom';
 
 import logo from '../logo.svg';
+import { LazyPage1,LazyPage2,LazyPage3 } from '../01-lazyload/pages';
+
 
 export const Navigation = () => {
   return (
     <Router>
       <div className="main-layout">
         <nav>
-            <img src={ logo } alt="React Logo" />
+          <img src={logo} alt="React Logo" />
           <ul>
             <li>
-              <NavLink to="/" activeClassName="nav-active" exact>Home</NavLink>
+              <NavLink 
+                to="/Lazy1" 
+                className={({ isActive }) => isActive ? 'nav-active' : ''}
+                end
+              >
+                LazyPage1
+              </NavLink>
             </li>
             <li>
-              <NavLink to="/about" activeClassName="nav-active" exact>About</NavLink>
+              <NavLink 
+                to="/Lazy2" 
+                className={({ isActive }) => isActive ? 'nav-active' : ''}
+                end
+              >
+                lazy 2
+              </NavLink>
             </li>
             <li>
-              <NavLink to="/users" activeClassName="nav-active" exact>Users</NavLink>
+              <NavLink 
+                to="/Lazy3" 
+                className={({ isActive }) => isActive ? 'nav-active' : ''}
+                end
+              >
+                lazy 3
+              </NavLink>
             </li>
           </ul>
         </nav>
 
-        {/* A <Switch> looks through its children <Route>s and
-            renders the first one that matches the current URL. */}
-        <Switch>
-          <Route path="/about">
-            <h1>About</h1>
-          </Route>
-          <Route path="/users">
-            <h1>Users</h1>
-          </Route>
-          <Route path="/">
-            <h1>Home</h1>
-          </Route>
-        </Switch>
+        <Routes>
+          <Route path="Lazy1" element={<LazyPage1/>} />
+          <Route path="Lazy2" element={<LazyPage2/>} />
+          <Route path="Lazy3" element={<LazyPage3/>} />
+          <Route path='/*'  element={<Navigate to ="/Lazy1" replace/>}/>
+        </Routes>
       </div>
     </Router>
   );
