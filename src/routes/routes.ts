@@ -1,5 +1,6 @@
 import { lazy } from "react";
 
+
 type JSXComponent = () => JSX.Element;
 
 interface Route {
@@ -10,14 +11,15 @@ interface Route {
 }
 
 // Lazy imports
-const Lazy1 = lazy(() => import(/** webpackChunkName: "LazyPage1" */ '../01-lazyload/pages/LazyPage1'));
-const Lazy2 = lazy(() => import(/** webpackChunkName: "LazyPage2" */ '../01-lazyload/pages/LazyPage2'));
-const Lazy3 = lazy(() => import(/** webpackChunkName: "LazyPage3" */ '../01-lazyload/pages/LazyPage3'));
+const LazyLayout= lazy(()=>import(/* webpackChunkName: "LazyLayout" */ '../01-lazyload/layout/LazyLayout'));
+const Lazy1 = lazy(() => import(/* webpackChunkName: "LazyPage1" */ '../01-lazyload/pages/LazyPage1'));
+const Lazy2 = lazy(() => import(/* webpackChunkName: "LazyPage2" */ '../01-lazyload/pages/LazyPage2'));
+const Lazy3 = lazy(() => import(/* webpackChunkName: "LazyPage3" */ '../01-lazyload/pages/LazyPage3'));
 
 export const routes: Route[] = [
     {
         to: "/lazy1",
-        path: "lazy1", // En React Router v6, no es necesario poner la barra al principio en el path del Route si se usa en un Routes relativo?
+        path: "lazy1",
         Component: Lazy1,
         name: "Lazy-1"
     },
@@ -32,5 +34,11 @@ export const routes: Route[] = [
         path: "lazy3",
         Component: Lazy3,
         name: "Lazy-3"
+    },
+  {
+        to: "/lazyload",  // ✅ Minúsculas consistente
+        path: "/lazyload/*",  // ✅ Agrega el * para rutas anidadas
+        Component: LazyLayout,
+        name: "Lazy Layout"
     }
 ];
